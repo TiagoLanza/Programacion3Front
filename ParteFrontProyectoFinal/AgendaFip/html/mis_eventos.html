@@ -28,7 +28,7 @@
         <div id="mensaje" class="mensaje"></div>
         
         <div id="listaEventos" class="lista-eventos">
-            <p class="cargando">⏳ Cargando eventos...</p>
+            <p class="cargando">Cargando eventos...</p>
         </div>
     </main>
 
@@ -36,22 +36,22 @@
     <div id="modalEditar" class="modal">
         <div class="modal-content">
             <span class="modal-close" id="cerrarModal">&times;</span>
-            <h3>✏️ Editar Evento</h3>
+            <h3>Editar Evento</h3>
             <form id="formEditar">
                 <input type="hidden" id="editIdEvento">
                 
                 <div class="form-group">
-                    <label for="editNombre">Nombre del Evento *</label>
+                    <label for="editNombre">Nombre del Evento</label>
                     <input type="text" id="editNombre" required placeholder="Ej: Reunión de proyecto">
                 </div>
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="editFecha">Fecha *</label>
+                        <label for="editFecha">Fecha</label>
                         <input type="date" id="editFecha" required>
                     </div>
                     <div class="form-group">
-                        <label for="editHora">Hora *</label>
+                        <label for="editHora">Hora</label>
                         <input type="time" id="editHora" required>
                     </div>
                 </div>
@@ -62,7 +62,7 @@
                 </div>
                 
                 <div class="ubicacion-section">
-                    <label>📍 Ubicación (opcional)</label>
+                    <label>Ubicación (opcional)</label>
                     <input type="text" id="editDireccion" placeholder="Ej: Av. Corrientes 1234, Buenos Aires">
                     <div id="mapaEditar" class="mapa-container"></div>
                     <input type="hidden" id="editLat">
@@ -97,18 +97,18 @@
                 if (response.success && response.data) {
                     mostrarEventos(response.data);
                 } else {
-                    listaEventos.innerHTML = '<p class="vacio">📭 No tenés eventos agendados</p>';
+                    listaEventos.innerHTML = '<p class="vacio">No tenés eventos agendados</p>';
                 }
             } catch (error) {
                 console.error('Error cargando eventos:', error);
-                listaEventos.innerHTML = '<p class="error">❌ Error al cargar eventos</p>';
+                listaEventos.innerHTML = '<p class="error">Error al cargar eventos</p>';
                 mostrarMensaje('Error al cargar eventos', 'error');
             }
         }
         
         function mostrarEventos(eventos) {
             if (!eventos || eventos.length === 0) {
-                listaEventos.innerHTML = '<p class="vacio">📭 No tenés eventos agendados</p>';
+                listaEventos.innerHTML = '<p class="vacio">No tenés eventos agendados</p>';
                 return;
             }
             
@@ -132,7 +132,7 @@
                     ${evento.nota ? `<p class="evento-nota">${evento.nota}</p>` : ''}
                     ${evento.ubicacion ? `
                         <div class="evento-ubicacion">
-                            📍 ${evento.ubicacion.direccion}
+                            ${evento.ubicacion.direccion}
                             <a href="https://www.google.com/maps?q=${evento.ubicacion.latitud},${evento.ubicacion.longitud}" 
                                target="_blank" class="link-mapa">Ver en mapa →</a>
                         </div>
@@ -176,7 +176,7 @@
                 }
             } catch (error) {
                 console.error('Error al cargar evento:', error);
-                mostrarMensaje('❌ Error al cargar el evento', 'error');
+                mostrarMensaje('Error al cargar el evento', 'error');
             }
         };
         
@@ -214,12 +214,12 @@
                 try {
                     const response = await api.eliminarEvento(idEvento);
                     if (response.success) {
-                        mostrarMensaje('✅ Evento eliminado correctamente', 'success');
+                        mostrarMensaje('Evento eliminado correctamente', 'success');
                         cargarEventos(usuario.idUsuario);
                     }
                 } catch (error) {
                     console.error('Error al eliminar:', error);
-                    mostrarMensaje('❌ ' + (error.message || 'Error al eliminar'), 'error');
+                    mostrarMensaje((error.message || 'Error al eliminar'), 'error');
                 }
             }
         };
@@ -237,7 +237,7 @@
             const direccion = document.getElementById('editDireccion').value.trim();
             
             if (!nombreEvento || !fecha || !hora) {
-                mostrarMensaje('❌ Completa los campos obligatorios', 'error');
+                mostrarMensaje('Completa los campos obligatorios', 'error');
                 return;
             }
             
@@ -253,14 +253,14 @@
                 );
                 
                 if (response.success) {
-                    mostrarMensaje('✅ Evento actualizado correctamente', 'success');
+                    mostrarMensaje('Evento actualizado correctamente', 'success');
                     document.getElementById('modalEditar').style.display = 'none';
                     document.body.style.overflow = '';
                     cargarEventos(usuario.idUsuario);
                 }
             } catch (error) {
                 console.error('Error al actualizar:', error);
-                mostrarMensaje('❌ ' + (error.message || 'Error al actualizar'), 'error');
+                mostrarMensaje((error.message || 'Error al actualizar'), 'error');
             }
         });
         

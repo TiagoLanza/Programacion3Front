@@ -17,8 +17,8 @@
             
             <form id="resetForm">
                 <div class="form-group">
-                    <label for="email">Email registrado *</label>
-                    <input type="email" id="email" required placeholder="tu@email.com">
+                    <label for="email">Email registrado</label>
+                    <input type="email" id="email" required placeholder="Ingrese su email">
                 </div>
                 
                 <button type="submit" class="btn-primary">Enviar enlace de recuperación</button>
@@ -37,7 +37,7 @@
         
         if (!email) {
             mensaje.style.display = 'block';
-            mensaje.textContent = '❌ Ingresá tu email';
+            mensaje.textContent = 'Ingresá tu email';
             mensaje.className = 'mensaje error show';
             return;
         }
@@ -45,7 +45,7 @@
         // NOTA: Esto es solo frontend. En un proyecto real, acá llamarías al backend
         // para enviar un email con un token de recuperación.
         mensaje.style.display = 'block';
-        mensaje.textContent = '✅ Si el email existe, recibirás un enlace de recuperación.';
+        mensaje.textContent = 'Si el email existe, recibirás un enlace de recuperación.';
         mensaje.className = 'mensaje success show';
         
         document.getElementById('resetForm').reset();

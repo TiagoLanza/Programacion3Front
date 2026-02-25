@@ -50,7 +50,7 @@
                 </div>
 
                 <div class="ubicacion-section">
-                    <label>📍 Ubicación (opcional)</label>
+                    <label>Ubicación (opcional)</label>
                     <input type="text" id="direccion" name="direccion" placeholder="Ej: Av. Corrientes 1234, Buenos Aires">
                     <div id="mapa" class="mapa-container"></div>
                     <input type="hidden" id="latitud" name="latitud">
@@ -119,18 +119,18 @@
             const direccion = document.getElementById('direccion').value.trim();
             
             if (!nombreEvento || !fecha || !hora) {
-                mostrarMensaje('❌ Completa todos los campos obligatorios', 'error');
+                mostrarMensaje('Completa todos los campos obligatorios', 'error');
                 return;
             }
             
             const fechaEvento = new Date(`${fecha}T${hora}`);
             const fechaActual = new Date();
             if (fechaEvento < fechaActual) {
-                mostrarMensaje('⚠️ La fecha del evento debe ser futura', 'error');
+                mostrarMensaje('La fecha del evento debe ser futura', 'error');
                 return;
             }
             
-            mostrarMensaje('⏳ Creando evento...', 'info');
+            mostrarMensaje('Creando evento...', 'info');
             btnCrear.disabled = true;
             btnCrear.textContent = 'Creando...';
             
@@ -151,7 +151,7 @@
                 );
                 
                 if (response.success) {
-                    mostrarMensaje('✅ Evento creado correctamente', 'success');
+                    mostrarMensaje('Evento creado correctamente', 'success');
                     formulario.reset();
                     
                     if (marker && map) {
@@ -168,7 +168,7 @@
                 }
             } catch (error) {
                 console.error('Error al crear evento:', error);
-                mostrarMensaje('❌ ' + (error.message || 'Error al crear evento'), 'error');
+                mostrarMensaje((error.message || 'Error al crear evento'), 'error');
             } finally {
                 btnCrear.disabled = false;
                 btnCrear.textContent = 'Crear Evento';
